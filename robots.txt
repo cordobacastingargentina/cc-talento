@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /*?lista=
+Disallow: /*?ir=admin
+Disallow: /*?ir=cuenta

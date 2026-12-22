@@ -1,0 +1,41 @@
+CC TALENTO v0.1 · Red de actores de Córdoba
+============================================
+
+PASO 1 · BASE DE DATOS
+  1. Entrá a supabase.com y abrí el proyecto de la Red de Actores (dknmrbmloykjuuxgsvzw).
+  2. SQL Editor > New query. Pegá TODO el contenido de supabase/instalar.sql y tocá Run.
+  Resultado esperado: una tabla "administradores" con tu mail. Si aparece alguien que no
+  corresponde, avisá antes de publicar. Si no aparece nadie, usá supabase/agregar-administrador.sql.
+  No borra ni cambia nada de lo anterior: todo lo nuevo empieza con "talento_".
+
+PASO 2 · PUBLICAR LA WEB
+  1. Creá un repositorio nuevo en GitHub, por ejemplo "cc-talento".
+  2. Subí todo el contenido de esta carpeta, con index.html en la raíz.
+  3. Publicalo igual que la landing y apuntá el subdominio talento.cordobacasting.com.
+  Resultado esperado: se abre el buscador con "Todavía no hay perfiles publicados".
+
+PASO 3 · MAILS DE ACCESO
+  En Supabase > Authentication > URL Configuration:
+  - Site URL: https://talento.cordobacasting.com
+  - Redirect URLs, agregar: https://talento.cordobacasting.com/**
+  Ojo: la Red anterior usa el mismo proyecto; si sigue publicada, sus mails de acceso van a llevar acá.
+  Para muchos registros por día hace falta un servicio de mail propio (Authentication > Emails > SMTP).
+  Resultado esperado: "Olvidé mi contraseña" manda un mail que abre CC Talento.
+
+PASO 4 · PRUEBA
+  1. Entrá a Mi perfil con tu cuenta de administrador de la Red anterior: aparece "Ir al panel".
+  2. Con otro mail, creá un perfil de prueba y envialo a revisión.
+  3. Aprobalo desde el panel, buscalo y pedí el contacto. La solicitud aparece en el panel.
+
+INSTALAR COMO APP
+  Android y PC (Chrome o Edge): botón "Instalar la app" al pie. iPhone: Safari > Compartir > Agregar a inicio.
+
+ARCHIVOS
+  js/config.js      WhatsApp y conexión a Supabase (lo único que se toca para cambiar datos)
+  js/publico.js     buscador, perfil, selección, listas y condiciones
+  js/cuenta.js      ficha del actor
+  js/admin.js       panel
+  css/app.css       diseño
+  supabase/         los SQL (no molestan si quedan publicados: no tienen claves)
+  Edge Functions: no requiere.
+  Nunca pegar la clave "service_role" en estos archivos.
